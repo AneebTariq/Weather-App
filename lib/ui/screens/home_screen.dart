@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:upgrader/upgrader.dart';
 import '../../provider/weather_provider.dart';
 import '../../utils/app_theme.dart';
 import '../common_widget/daily_panel.dart';
@@ -16,15 +17,22 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppTheme.background,
-      body: Consumer<WeatherProvider>(
-        builder: (context, prov, _) {
-          return SkyBackground(
-            weather: prov.data?.current,
-            child: _buildContent(context, prov),
-          );
-        },
+    return UpgradeAlert(
+      showReleaseNotes: true,
+      dialogStyle: UpgradeDialogStyle.material,
+      upgrader: Upgrader(
+        durationUntilAlertAgain: const Duration(days: 1),
+      ),
+      child: Scaffold(
+        backgroundColor: AppTheme.background,
+        body: Consumer<WeatherProvider>(
+          builder: (context, prov, _) {
+            return SkyBackground(
+              weather: prov.data?.current,
+              child: _buildContent(context, prov),
+            );
+          },
+        ),
       ),
     );
   }
